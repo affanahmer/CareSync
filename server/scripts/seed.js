@@ -6,6 +6,7 @@ import bcrypt from 'bcryptjs';
 import User from '../models/User.js';
 import Department from '../models/Department.js';
 import Bed from '../models/Bed.js';
+import Patient from '../models/Patient.js';
 
 dotenv.config();
 
@@ -42,28 +43,28 @@ const seedData = async () => {
 
     const users = [
       {
-        name: 'System Admin',
+        fullName: 'System Admin',
         email: 'superadmin@caresync.com',
         password,
         role: 'superadmin',
         isActive: true
       },
       {
-        name: 'Hospital Admin',
+        fullName: 'Hospital Admin',
         email: 'admin@caresync.com',
         password,
         role: 'admin',
         isActive: true
       },
       {
-        name: 'Front Desk',
+        fullName: 'Front Desk',
         email: 'receptionist@caresync.com',
         password,
         role: 'receptionist',
         isActive: true
       },
       {
-        name: 'Dr. Sarah Connor',
+        fullName: 'Dr. Sarah Connor',
         email: 'doctor@caresync.com',
         password,
         role: 'doctor',
@@ -71,7 +72,7 @@ const seedData = async () => {
         isActive: true
       },
       {
-        name: 'Phil Pharmacist',
+        fullName: 'Phil Pharmacist',
         email: 'pharmacist@caresync.com',
         password,
         role: 'pharmacist',
@@ -79,15 +80,15 @@ const seedData = async () => {
         isActive: true
       },
       {
-        name: 'Larry LabTech',
+        fullName: 'Larry LabTech',
         email: 'lab@caresync.com',
         password,
-        role: 'lab_technician',
+        role: 'labTech',
         department: deptPathology._id,
         isActive: true
       },
       {
-        name: 'John Doe',
+        fullName: 'John Doe',
         email: 'patient@caresync.com',
         password,
         role: 'patient',
@@ -97,6 +98,22 @@ const seedData = async () => {
 
     await User.insertMany(users);
     console.log('Created default users (Password: password123).');
+    
+    const createdPatientUser = await User.findOne({ email: 'patient@caresync.com' });
+    if (createdPatientUser) {
+      await Patient.deleteMany();
+      await Patient.create({
+        user: createdPatientUser._id,
+        fullName: 'John Doe',
+        email: 'patient@caresync.com',
+        dob: new Date('1990-01-01'),
+        gender: 'Male',
+        contact: '1234567890',
+        bloodGroup: 'O+',
+        createdBy: createdPatientUser._id, // self-registered concept
+      });
+      console.log('Created default patient record.');
+    }
 
     // 3. Create Beds
     const beds = [];

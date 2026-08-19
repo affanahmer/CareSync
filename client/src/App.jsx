@@ -4,9 +4,13 @@ import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import DashboardLayout from './layouts/DashboardLayout';
 
+import RoleRedirect from './components/auth/RoleRedirect';
+
 // Auth Pages
-import LoginPage from './pages/auth/LoginPage';
-import RegisterPage from './pages/auth/RegisterPage';
+import LandingPage from './pages/auth/LandingPage';
+import StaffLoginPage from './pages/auth/StaffLoginPage';
+import PatientAuthPage from './pages/auth/PatientAuthPage';
+import ChangePasswordPage from './pages/auth/ChangePasswordPage';
 import ForgotPasswordPage from './pages/auth/ForgotPasswordPage';
 import ResetPasswordPage from './pages/auth/ResetPasswordPage';
 
@@ -42,7 +46,7 @@ import TelemedicineRoom from './pages/telemedicine/TelemedicineRoom';
 
 // Admin / HR
 import BedManagementPage from './pages/admin/BedManagementPage';
-import DepartmentHRPage from './pages/admin/DepartmentHRPage';
+import ManageStaffPage from './pages/admin/ManageStaffPage';
 
 // Internal
 import MessagesPage from './pages/messages/MessagesPage';
@@ -64,10 +68,15 @@ function App() {
       <AuthProvider>
         <Routes>
           {/* Public Auth Routes */}
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/staff-login" element={<StaffLoginPage />} />
+          <Route path="/patient-auth" element={<PatientAuthPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
+          <Route path="/dashboard-redirect" element={<RoleRedirect />} />
+
+          {/* Special Auth Routes (require login but no dashboard) */}
+          <Route path="/change-password" element={<ChangePasswordPage />} />
 
           {/* Protected Dashboard Routes */}
           <Route element={<ProtectedRoute />}>
@@ -88,7 +97,7 @@ function App() {
               <Route path="/telemedicine/:roomId" element={<TelemedicineRoom />} />
               
               {/* Admin specific */}
-              <Route path="/admin/staff" element={<DepartmentHRPage />} />
+              <Route path="/admin/staff" element={<ManageStaffPage />} />
               <Route path="/admin/reports" element={<Placeholder title="Reports" />} />
               <Route path="/admin/beds" element={<BedManagementPage />} />
               <Route path="/admin/audit" element={<AuditLogsPage />} />
@@ -119,7 +128,7 @@ function App() {
           </Route>
 
           {/* Fallback Route */}
-          <Route path="*" element={<Navigate to="/login" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>

@@ -7,9 +7,19 @@ const patientSchema = new mongoose.Schema(
       required: true,
       unique: true,
     },
-    name: {
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
+      required: true,
+    },
+    fullName: {
       type: String,
       required: true,
+    },
+    email: {
+      type: String,
+      required: true,
+      unique: true,
     },
     dob: {
       type: Date,
@@ -25,6 +35,12 @@ const patientSchema = new mongoose.Schema(
       required: true,
     },
     address: {
+      type: String,
+    },
+    emergencyContactName: {
+      type: String,
+    },
+    emergencyContactPhone: {
       type: String,
     },
     bloodGroup: {
@@ -60,14 +76,13 @@ const patientSchema = new mongoose.Schema(
 );
 
 // Pre-save hook to generate MRN if it doesn't exist
-patientSchema.pre('validate', async function (next) {
+patientSchema.pre('validate', async function () {
   if (!this.mrn) {
     // Basic MRN generator logic: MRN-YYYYMMDD-XXXX
     const datePart = new Date().toISOString().slice(0, 10).replace(/-/g, '');
     const randomPart = Math.floor(1000 + Math.random() * 9000);
     this.mrn = `MRN-${datePart}-${randomPart}`;
   }
-  next();
 });
 
 const Patient = mongoose.model('Patient', patientSchema);

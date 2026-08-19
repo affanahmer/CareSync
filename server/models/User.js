@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs';
 
 const userSchema = new mongoose.Schema(
   {
-    name: {
+    fullName: {
       type: String,
       required: true,
     },
@@ -19,17 +19,28 @@ const userSchema = new mongoose.Schema(
     role: {
       type: String,
       enum: [
-        'superadmin', 'admin', 'doctor', 'patient', 'receptionist',
-        'nurse', 'pharmacist', 'labTech', 'lab_technician', 'billingStaff', 'hrStaff'
+        'superadmin', 'admin', 'doctor', 'receptionist',
+        'nurse', 'pharmacist', 'labTech', 'radiologyStaff', 'billingStaff', 'hrStaff', 'patient'
       ],
       default: 'patient',
     },
     department: {
       type: String,
     },
+    phone: {
+      type: String,
+    },
     isActive: {
       type: Boolean,
       default: true,
+    },
+    mustChangePassword: {
+      type: Boolean,
+      default: false,
+    },
+    createdBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'User',
     },
     resetPasswordToken: String,
     resetPasswordExpire: Date,
@@ -43,9 +54,9 @@ userSchema.methods.matchPassword = async function (enteredPassword) {
   return await bcrypt.compare(enteredPassword, this.password);
 };
 
-userSchema.pre('save', async function (next) {
+userSchema.pre('save', async function () {
   if (!this.isModified('password')) {
-    next();
+    return;
   }
 
   const salt = await bcrypt.genSalt(10);

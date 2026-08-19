@@ -3,9 +3,11 @@ import generateToken from '../utils/generateToken.js';
 import sendEmail from '../utils/email.js';
 import crypto from 'crypto';
 
-const registerUser = async (req, res, next) => {
+import Patient from '../models/Patient.js';
+
+const registerPatient = async (req, res, next) => {
   try {
-    const { name, email, password, role, department } = req.body;
+    const { fullName, email, password, phone, dob, gender, address, bloodGroup, emergencyContactName, emergencyContactPhone } = req.body;
 
     const userExists = await User.findOne({ email });
 
@@ -15,20 +17,34 @@ const registerUser = async (req, res, next) => {
     }
 
     const user = await User.create({
-      name,
+      fullName,
       email,
       password,
-      role,
-      department,
+      role: 'patient',
+      phone,
     });
 
     if (user) {
+      const patient = await Patient.create({
+        user: user._id,
+        fullName,
+        email,
+        dob,
+        gender,
+        contact: phone,
+        address,
+        bloodGroup,
+        emergencyContactName,
+        emergencyContactPhone,
+        createdBy: user._id // Self registered
+      });
+
       res.status(201).json({
         _id: user._id,
-        name: user.name,
+        fullName: user.fullName,
         email: user.email,
         role: user.role,
-        department: user.department,
+        mrn: patient.mrn,
         token: generateToken(res, user._id),
       });
     } else {
@@ -54,10 +70,11 @@ const loginUser = async (req, res, next) => {
 
       res.json({
         _id: user._id,
-        name: user.name,
+        fullName: user.fullName,
         email: user.email,
         role: user.role,
         department: user.department,
+        mustChangePassword: user.mustChangePassword,
         token: generateToken(res, user._id),
       });
     } else {
@@ -161,7 +178,7 @@ const updateProfile = async (req, res, next) => {
       throw new Error('User not found');
     }
 
-    user.name = req.body.name || user.name;
+    user.fullName = req.body.fullName || user.fullName;
     user.email = req.body.email || user.email;
     if (req.body.password) {
       user.password = req.body.password;
@@ -171,9 +188,10 @@ const updateProfile = async (req, res, next) => {
 
     res.json({
       _id: updatedUser._id,
-      name: updatedUser.name,
+      fullName: updatedUser.fullName,
       email: updatedUser.email,
       role: updatedUser.role,
+      mustChangePassword: false, // If they updated profile, maybe they changed password
       token: generateToken(res, updatedUser._id)
     });
   } catch (error) {
@@ -181,4 +199,4 @@ const updateProfile = async (req, res, next) => {
   }
 };
 
-export { registerUser, loginUser, forgotPassword, resetPassword, getProfile, updateProfile };
+export { registerPatient, loginUser, forgotPassword, resetPassword, getProfile, updateProfile };
