@@ -37,6 +37,16 @@ import PatientBillsPage from './pages/billing/PatientBillsPage';
 import LabDashboard from './pages/lab/LabDashboard';
 import OrderLabTestPage from './pages/lab/OrderLabTestPage';
 
+// Telemedicine
+import TelemedicineRoom from './pages/telemedicine/TelemedicineRoom';
+
+// Admin / HR
+import BedManagementPage from './pages/admin/BedManagementPage';
+import DepartmentHRPage from './pages/admin/DepartmentHRPage';
+
+// Internal
+import MessagesPage from './pages/messages/MessagesPage';
+
 // Placeholders for other pages
 const Placeholder = ({ title }) => (
   <div className="flex h-full items-center justify-center">
@@ -60,6 +70,7 @@ function App() {
             <Route element={<DashboardLayout />}>
               {/* Common dashboard route handling */}
               <Route path="/:role/dashboard" element={<Dashboard />} />
+              <Route path="/messages" element={<MessagesPage />} />
               
               {/* Patient Management (Shared across roles) */}
               <Route path="/patients" element={<PatientListPage />} />
@@ -70,10 +81,12 @@ function App() {
               {/* Shared Appointment Routes */}
               <Route path="/doctors" element={<DoctorDirectoryPage />} />
               <Route path="/book-appointment" element={<AppointmentBookingPage />} />
+              <Route path="/telemedicine/:roomId" element={<TelemedicineRoom />} />
               
               {/* Admin specific */}
-              <Route path="/admin/staff" element={<Placeholder title="Staff Directory" />} />
+              <Route path="/admin/staff" element={<DepartmentHRPage />} />
               <Route path="/admin/reports" element={<Placeholder title="Reports" />} />
+              <Route path="/admin/beds" element={<BedManagementPage />} />
               
               {/* Billing (Admin/Receptionist) */}
               <Route path="/billing" element={<BillingDashboard />} />

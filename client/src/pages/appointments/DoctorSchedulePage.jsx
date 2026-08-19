@@ -6,6 +6,7 @@ import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '.
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { useAuth } from '../../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
 
 const DoctorSchedulePage = () => {
   const [appointments, setAppointments] = useState([]);
@@ -13,6 +14,7 @@ const DoctorSchedulePage = () => {
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
   const { addToast } = useToast();
   const { user } = useAuth();
+  const navigate = useNavigate();
 
   const fetchSchedule = async () => {
     setLoading(true);
@@ -105,6 +107,9 @@ const DoctorSchedulePage = () => {
                         {apt.status === 'pending' && (
                           <div className="flex gap-2">
                             <Button size="sm" onClick={() => updateStatus(apt._id, 'completed')}>Complete</Button>
+                            <Button size="sm" variant="outline" className="border-blue-600 text-blue-600 hover:bg-blue-50" onClick={() => navigate(`/telemedicine/${apt._id}`)}>
+                              Join Call
+                            </Button>
                             <Button size="sm" variant="ghost" className="text-red-600 hover:text-red-700 hover:bg-red-50" onClick={() => updateStatus(apt._id, 'cancelled')}>Cancel</Button>
                           </div>
                         )}

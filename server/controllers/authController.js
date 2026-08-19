@@ -140,4 +140,45 @@ const resetPassword = async (req, res, next) => {
   }
 };
 
-export { registerUser, loginUser, forgotPassword, resetPassword };
+const getProfile = async (req, res, next) => {
+  try {
+    const user = await User.findById(req.user._id).select('-password');
+    if (!user) {
+      res.status(404);
+      throw new Error('User not found');
+    }
+    res.json(user);
+  } catch (error) {
+    next(error);
+  }
+};
+
+const updateProfile = async (req, res, next) => {
+  try {
+    const user = await User.findById(req.user._id);
+    if (!user) {
+      res.status(404);
+      throw new Error('User not found');
+    }
+
+    user.name = req.body.name || user.name;
+    user.email = req.body.email || user.email;
+    if (req.body.password) {
+      user.password = req.body.password;
+    }
+
+    const updatedUser = await user.save();
+
+    res.json({
+      _id: updatedUser._id,
+      name: updatedUser.name,
+      email: updatedUser.email,
+      role: updatedUser.role,
+      token: generateToken(res, updatedUser._id)
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export { registerUser, loginUser, forgotPassword, resetPassword, getProfile, updateProfile };
