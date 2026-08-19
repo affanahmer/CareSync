@@ -19,17 +19,20 @@ export const getNavItems = (role) => {
     superadmin: [
       { name: 'Staff Directory', path: '/admin/staff', icon: Briefcase },
       { name: 'All Patients', path: '/patients', icon: Users },
+      { name: 'Billing', path: '/billing', icon: CreditCard },
       { name: 'Reports', path: '/admin/reports', icon: FileText }
     ],
     admin: [
       { name: 'Staff Directory', path: '/admin/staff', icon: Briefcase },
       { name: 'All Patients', path: '/patients', icon: Users },
+      { name: 'Billing', path: '/billing', icon: CreditCard },
       { name: 'Reports', path: '/admin/reports', icon: FileText }
     ],
     doctor: [
       { name: 'My Appointments', path: '/doctor/appointments', icon: Calendar },
       { name: 'Patients', path: '/patients', icon: Users },
-      { name: 'Prescriptions', path: '/doctor/prescriptions', icon: FileText }
+      { name: 'Prescriptions', path: '/doctor/prescriptions', icon: FileText },
+      { name: 'Order Lab Test', path: '/doctor/labs', icon: Activity }
     ],
     patient: [
       { name: 'My Appointments', path: '/patient/appointments', icon: Calendar },
@@ -39,7 +42,8 @@ export const getNavItems = (role) => {
     receptionist: [
       { name: 'Appointments', path: '/receptionist/appointments', icon: Calendar },
       { name: 'Patients', path: '/patients', icon: Users },
-      { name: 'Register Patient', path: '/patients/new', icon: Users }
+      { name: 'Register Patient', path: '/patients/new', icon: Users },
+      { name: 'Billing', path: '/billing', icon: CreditCard }
     ],
     pharmacist: [
       { name: 'Dispense Queue', path: '/pharmacist/dispense', icon: Pill },

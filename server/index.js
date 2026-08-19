@@ -10,6 +10,9 @@ import appointmentRoutes from './routes/appointmentRoutes.js';
 import notificationRoutes from './routes/notificationRoutes.js';
 import inventoryRoutes from './routes/inventoryRoutes.js';
 import prescriptionRoutes from './routes/prescriptionRoutes.js';
+import billingRoutes from './routes/billingRoutes.js';
+import labRoutes from './routes/labRoutes.js';
+import ehrRoutes from './routes/ehrRoutes.js';
 
 dotenv.config();
 
@@ -36,6 +39,9 @@ app.use('/api/appointments', appointmentRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/inventory', inventoryRoutes);
 app.use('/api/prescriptions', prescriptionRoutes);
+app.use('/api/billing', billingRoutes);
+app.use('/api/lab', labRoutes);
+app.use('/api/ehr', ehrRoutes);
 
 // Error Handling Middleware
 app.use(notFound);

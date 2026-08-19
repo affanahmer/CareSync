@@ -17,6 +17,7 @@ import Dashboard from './pages/dashboard/Dashboard';
 import PatientListPage from './pages/patients/PatientListPage';
 import PatientRegistrationPage from './pages/patients/PatientRegistrationPage';
 import PatientProfilePage from './pages/patients/PatientProfilePage';
+import EHRDashboard from './pages/patients/EHRDashboard';
 
 // Appointments
 import DoctorDirectoryPage from './pages/appointments/DoctorDirectoryPage';
@@ -27,6 +28,14 @@ import DoctorSchedulePage from './pages/appointments/DoctorSchedulePage';
 import InventoryPage from './pages/pharmacy/InventoryPage';
 import DispenseQueuePage from './pages/pharmacy/DispenseQueuePage';
 import PrescriptionBuilderPage from './pages/doctor/PrescriptionBuilderPage';
+
+// Billing
+import BillingDashboard from './pages/billing/BillingDashboard';
+import PatientBillsPage from './pages/billing/PatientBillsPage';
+
+// Laboratory
+import LabDashboard from './pages/lab/LabDashboard';
+import OrderLabTestPage from './pages/lab/OrderLabTestPage';
 
 // Placeholders for other pages
 const Placeholder = ({ title }) => (
@@ -56,6 +65,7 @@ function App() {
               <Route path="/patients" element={<PatientListPage />} />
               <Route path="/patients/new" element={<PatientRegistrationPage />} />
               <Route path="/patient/:id" element={<PatientProfilePage />} />
+              <Route path="/patient/:id/ehr" element={<EHRDashboard />} />
               
               {/* Shared Appointment Routes */}
               <Route path="/doctors" element={<DoctorDirectoryPage />} />
@@ -65,14 +75,18 @@ function App() {
               <Route path="/admin/staff" element={<Placeholder title="Staff Directory" />} />
               <Route path="/admin/reports" element={<Placeholder title="Reports" />} />
               
+              {/* Billing (Admin/Receptionist) */}
+              <Route path="/billing" element={<BillingDashboard />} />
+              
               {/* Doctor specific */}
               <Route path="/doctor/appointments" element={<DoctorSchedulePage />} />
               <Route path="/doctor/prescriptions" element={<PrescriptionBuilderPage />} />
+              <Route path="/doctor/labs" element={<OrderLabTestPage />} />
               
               {/* Patient specific */}
               <Route path="/patient/appointments" element={<DoctorSchedulePage />} />
-              <Route path="/patient/records" element={<Placeholder title="My Health Records" />} />
-              <Route path="/patient/bills" element={<Placeholder title="My Bills" />} />
+              <Route path="/patient/records" element={<EHRDashboard />} />
+              <Route path="/patient/bills" element={<PatientBillsPage />} />
               
               {/* Receptionist specific */}
               <Route path="/receptionist/appointments" element={<DoctorSchedulePage />} />
@@ -80,6 +94,9 @@ function App() {
               {/* Pharmacist specific */}
               <Route path="/pharmacist/dispense" element={<DispenseQueuePage />} />
               <Route path="/pharmacist/inventory" element={<InventoryPage />} />
+              
+              {/* Lab Technician specific */}
+              <Route path="/lab_technician/dashboard" element={<LabDashboard />} />
             </Route>
           </Route>
 
