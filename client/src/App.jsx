@@ -23,6 +23,11 @@ import DoctorDirectoryPage from './pages/appointments/DoctorDirectoryPage';
 import AppointmentBookingPage from './pages/appointments/AppointmentBookingPage';
 import DoctorSchedulePage from './pages/appointments/DoctorSchedulePage';
 
+// Pharmacy & Prescriptions
+import InventoryPage from './pages/pharmacy/InventoryPage';
+import DispenseQueuePage from './pages/pharmacy/DispenseQueuePage';
+import PrescriptionBuilderPage from './pages/doctor/PrescriptionBuilderPage';
+
 // Placeholders for other pages
 const Placeholder = ({ title }) => (
   <div className="flex h-full items-center justify-center">
@@ -62,7 +67,7 @@ function App() {
               
               {/* Doctor specific */}
               <Route path="/doctor/appointments" element={<DoctorSchedulePage />} />
-              <Route path="/doctor/prescriptions" element={<Placeholder title="Prescriptions" />} />
+              <Route path="/doctor/prescriptions" element={<PrescriptionBuilderPage />} />
               
               {/* Patient specific */}
               <Route path="/patient/appointments" element={<DoctorSchedulePage />} />
@@ -73,8 +78,8 @@ function App() {
               <Route path="/receptionist/appointments" element={<DoctorSchedulePage />} />
               
               {/* Pharmacist specific */}
-              <Route path="/pharmacist/dispense" element={<Placeholder title="Dispense Queue" />} />
-              <Route path="/pharmacist/inventory" element={<Placeholder title="Inventory" />} />
+              <Route path="/pharmacist/dispense" element={<DispenseQueuePage />} />
+              <Route path="/pharmacist/inventory" element={<InventoryPage />} />
             </Route>
           </Route>
 
