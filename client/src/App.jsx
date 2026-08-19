@@ -18,6 +18,11 @@ import PatientListPage from './pages/patients/PatientListPage';
 import PatientRegistrationPage from './pages/patients/PatientRegistrationPage';
 import PatientProfilePage from './pages/patients/PatientProfilePage';
 
+// Appointments
+import DoctorDirectoryPage from './pages/appointments/DoctorDirectoryPage';
+import AppointmentBookingPage from './pages/appointments/AppointmentBookingPage';
+import DoctorSchedulePage from './pages/appointments/DoctorSchedulePage';
+
 // Placeholders for other pages
 const Placeholder = ({ title }) => (
   <div className="flex h-full items-center justify-center">
@@ -47,21 +52,25 @@ function App() {
               <Route path="/patients/new" element={<PatientRegistrationPage />} />
               <Route path="/patient/:id" element={<PatientProfilePage />} />
               
+              {/* Shared Appointment Routes */}
+              <Route path="/doctors" element={<DoctorDirectoryPage />} />
+              <Route path="/book-appointment" element={<AppointmentBookingPage />} />
+              
               {/* Admin specific */}
               <Route path="/admin/staff" element={<Placeholder title="Staff Directory" />} />
               <Route path="/admin/reports" element={<Placeholder title="Reports" />} />
               
               {/* Doctor specific */}
-              <Route path="/doctor/appointments" element={<Placeholder title="Doctor Appointments" />} />
+              <Route path="/doctor/appointments" element={<DoctorSchedulePage />} />
               <Route path="/doctor/prescriptions" element={<Placeholder title="Prescriptions" />} />
               
               {/* Patient specific */}
-              <Route path="/patient/appointments" element={<Placeholder title="My Appointments" />} />
+              <Route path="/patient/appointments" element={<DoctorSchedulePage />} />
               <Route path="/patient/records" element={<Placeholder title="My Health Records" />} />
               <Route path="/patient/bills" element={<Placeholder title="My Bills" />} />
               
               {/* Receptionist specific */}
-              <Route path="/receptionist/appointments" element={<Placeholder title="All Appointments" />} />
+              <Route path="/receptionist/appointments" element={<DoctorSchedulePage />} />
               
               {/* Pharmacist specific */}
               <Route path="/pharmacist/dispense" element={<Placeholder title="Dispense Queue" />} />
