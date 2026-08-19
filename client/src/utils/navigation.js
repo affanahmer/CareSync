@@ -9,12 +9,14 @@ import {
   CreditCard,
   Briefcase,
   BedDouble,
-  MessageSquare
+  MessageSquare,
+  ShieldAlert
 } from 'lucide-react';
 
 export const getNavItems = (role) => {
   const commonNav = [
-    { name: 'Dashboard', path: `/${role}/dashboard`, icon: LayoutDashboard }
+    { name: 'Dashboard', path: `/${role}/dashboard`, icon: LayoutDashboard },
+    { name: 'Settings', path: '/settings', icon: Settings }
   ];
 
   const roleSpecificNav = {
@@ -24,6 +26,7 @@ export const getNavItems = (role) => {
       { name: 'Bed Management', path: '/admin/beds', icon: BedDouble },
       { name: 'All Patients', path: '/patients', icon: Users },
       { name: 'Billing', path: '/billing', icon: CreditCard },
+      { name: 'System Audit', path: '/admin/audit', icon: ShieldAlert },
       { name: 'Reports', path: '/admin/reports', icon: FileText },
       { name: 'Messages', path: '/messages', icon: MessageSquare }
     ],

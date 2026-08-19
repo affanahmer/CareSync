@@ -47,6 +47,10 @@ import DepartmentHRPage from './pages/admin/DepartmentHRPage';
 // Internal
 import MessagesPage from './pages/messages/MessagesPage';
 
+// Settings & Audit
+import SettingsPage from './pages/settings/SettingsPage';
+import AuditLogsPage from './pages/admin/AuditLogsPage';
+
 // Placeholders for other pages
 const Placeholder = ({ title }) => (
   <div className="flex h-full items-center justify-center">
@@ -68,9 +72,9 @@ function App() {
           {/* Protected Dashboard Routes */}
           <Route element={<ProtectedRoute />}>
             <Route element={<DashboardLayout />}>
-              {/* Common dashboard route handling */}
               <Route path="/:role/dashboard" element={<Dashboard />} />
               <Route path="/messages" element={<MessagesPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
               
               {/* Patient Management (Shared across roles) */}
               <Route path="/patients" element={<PatientListPage />} />
@@ -87,6 +91,7 @@ function App() {
               <Route path="/admin/staff" element={<DepartmentHRPage />} />
               <Route path="/admin/reports" element={<Placeholder title="Reports" />} />
               <Route path="/admin/beds" element={<BedManagementPage />} />
+              <Route path="/admin/audit" element={<AuditLogsPage />} />
               
               {/* Billing (Admin/Receptionist) */}
               <Route path="/billing" element={<BillingDashboard />} />

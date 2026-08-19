@@ -20,7 +20,9 @@ import bedRoutes from './routes/bedRoutes.js';
 import departmentRoutes from './routes/departmentRoutes.js';
 import analyticsRoutes from './routes/analyticsRoutes.js';
 import messageRoutes from './routes/messageRoutes.js';
+import auditRoutes from './routes/auditRoutes.js';
 import Message from './models/Message.js';
+import { auditLogger } from './middleware/auditLogger.js';
 
 dotenv.config();
 
@@ -61,6 +63,10 @@ app.use('/api/beds', bedRoutes);
 app.use('/api/departments', departmentRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/messages', messageRoutes);
+app.use('/api/audit', auditRoutes);
+
+// Apply Audit Logger Globally (it filters for POST/PUT/DELETE)
+app.use(auditLogger);
 
 // Error Handling Middleware
 app.use(notFound);

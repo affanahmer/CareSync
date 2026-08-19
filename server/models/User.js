@@ -20,7 +20,7 @@ const userSchema = new mongoose.Schema(
       type: String,
       enum: [
         'superadmin', 'admin', 'doctor', 'patient', 'receptionist',
-        'nurse', 'pharmacist', 'labTech', 'billingStaff', 'hrStaff'
+        'nurse', 'pharmacist', 'labTech', 'lab_technician', 'billingStaff', 'hrStaff'
       ],
       default: 'patient',
     },
