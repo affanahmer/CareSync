@@ -61,7 +61,7 @@ const DashboardLayout = () => {
       console.error('Failed to mark all read', error);
     }
   };
-  const location = useLocation();
+
 
   if (!user) return null;
 

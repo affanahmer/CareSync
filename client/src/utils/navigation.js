@@ -14,14 +14,15 @@ import {
 } from 'lucide-react';
 
 export const getNavItems = (role) => {
-  const commonNav = [
-    { name: 'Dashboard', path: `/${role}/dashboard`, icon: LayoutDashboard },
+  const topNav = [
+    { name: 'Dashboard', path: `/${role}/dashboard`, icon: LayoutDashboard }
+  ];
+  const bottomNav = [
     { name: 'Settings', path: '/settings', icon: Settings }
   ];
 
   const roleSpecificNav = {
     superadmin: [
-      { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
       { name: 'Staff & Departments', path: '/admin/staff', icon: Briefcase },
       { name: 'Bed Management', path: '/admin/beds', icon: BedDouble },
       { name: 'All Patients', path: '/patients', icon: Users },
@@ -31,7 +32,6 @@ export const getNavItems = (role) => {
       { name: 'Messages', path: '/messages', icon: MessageSquare }
     ],
     admin: [
-      { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
       { name: 'Staff & Departments', path: '/admin/staff', icon: Briefcase },
       { name: 'Bed Management', path: '/admin/beds', icon: BedDouble },
       { name: 'All Patients', path: '/patients', icon: Users },
@@ -40,7 +40,6 @@ export const getNavItems = (role) => {
       { name: 'Messages', path: '/messages', icon: MessageSquare }
     ],
     doctor: [
-      { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
       { name: 'My Appointments', path: '/doctor/appointments', icon: Calendar },
       { name: 'Patients', path: '/patients', icon: Users },
       { name: 'Prescriptions', path: '/doctor/prescriptions', icon: FileText },
@@ -65,10 +64,9 @@ export const getNavItems = (role) => {
       { name: 'Messages', path: '/messages', icon: MessageSquare }
     ],
     lab_technician: [
-      { name: 'Dashboard', path: '/lab_technician/dashboard', icon: Activity },
       { name: 'Messages', path: '/messages', icon: MessageSquare }
     ]
   };
 
-  return [...commonNav, ...(roleSpecificNav[role] || [])];
+  return [...topNav, ...(roleSpecificNav[role] || []), ...bottomNav];
 };
