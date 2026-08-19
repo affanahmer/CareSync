@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
+import DashboardLayout from './layouts/DashboardLayout';
 
 // Auth Pages
 import LoginPage from './pages/auth/LoginPage';
@@ -9,10 +10,18 @@ import RegisterPage from './pages/auth/RegisterPage';
 import ForgotPasswordPage from './pages/auth/ForgotPasswordPage';
 import ResetPasswordPage from './pages/auth/ResetPasswordPage';
 
-// Placeholder Dashboards
-const DashboardPlaceholder = ({ role }) => (
-  <div className="flex h-screen items-center justify-center bg-gray-50">
-    <h1 className="text-3xl font-bold text-gray-800">{role.charAt(0).toUpperCase() + role.slice(1)} Dashboard</h1>
+// Dashboards
+import Dashboard from './pages/dashboard/Dashboard';
+
+// Patient Management
+import PatientListPage from './pages/patients/PatientListPage';
+import PatientRegistrationPage from './pages/patients/PatientRegistrationPage';
+import PatientProfilePage from './pages/patients/PatientProfilePage';
+
+// Placeholders for other pages
+const Placeholder = ({ title }) => (
+  <div className="flex h-full items-center justify-center">
+    <h1 className="text-2xl text-gray-500">{title} Component Placeholder</h1>
   </div>
 );
 
@@ -27,12 +36,37 @@ function App() {
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
 
-          {/* Protected Dashboard Routes (Roles) */}
+          {/* Protected Dashboard Routes */}
           <Route element={<ProtectedRoute />}>
-            <Route path="/admin/dashboard" element={<DashboardPlaceholder role="admin" />} />
-            <Route path="/doctor/dashboard" element={<DashboardPlaceholder role="doctor" />} />
-            <Route path="/patient/dashboard" element={<DashboardPlaceholder role="patient" />} />
-            <Route path="/receptionist/dashboard" element={<DashboardPlaceholder role="receptionist" />} />
+            <Route element={<DashboardLayout />}>
+              {/* Common dashboard route handling */}
+              <Route path="/:role/dashboard" element={<Dashboard />} />
+              
+              {/* Patient Management (Shared across roles) */}
+              <Route path="/patients" element={<PatientListPage />} />
+              <Route path="/patients/new" element={<PatientRegistrationPage />} />
+              <Route path="/patient/:id" element={<PatientProfilePage />} />
+              
+              {/* Admin specific */}
+              <Route path="/admin/staff" element={<Placeholder title="Staff Directory" />} />
+              <Route path="/admin/reports" element={<Placeholder title="Reports" />} />
+              
+              {/* Doctor specific */}
+              <Route path="/doctor/appointments" element={<Placeholder title="Doctor Appointments" />} />
+              <Route path="/doctor/prescriptions" element={<Placeholder title="Prescriptions" />} />
+              
+              {/* Patient specific */}
+              <Route path="/patient/appointments" element={<Placeholder title="My Appointments" />} />
+              <Route path="/patient/records" element={<Placeholder title="My Health Records" />} />
+              <Route path="/patient/bills" element={<Placeholder title="My Bills" />} />
+              
+              {/* Receptionist specific */}
+              <Route path="/receptionist/appointments" element={<Placeholder title="All Appointments" />} />
+              
+              {/* Pharmacist specific */}
+              <Route path="/pharmacist/dispense" element={<Placeholder title="Dispense Queue" />} />
+              <Route path="/pharmacist/inventory" element={<Placeholder title="Inventory" />} />
+            </Route>
           </Route>
 
           {/* Fallback Route */}
